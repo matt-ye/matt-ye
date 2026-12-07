@@ -48,7 +48,7 @@ Keywords: occupational therapy · cognitive assessment · AI-assisted screening 
 ## 演講與培訓 ／ Speaking & Coaching
 
 <!-- AUTO:stats -->
-2020 年至今累積 **178** 場演講、工作坊與競賽培訓，**290** 小時講台時數，觸及 **15,021** 人次；主題涵蓋學術簡報、研究溝通、EMI 教學。
+2020 年至今累積 **178** 場演講、工作坊與競賽培訓，**290** 小時講台時數，觸及 **15,049** 人次；主題涵蓋學術簡報、研究溝通、EMI 教學。
 <!-- /AUTO:stats -->
 
 | | |
