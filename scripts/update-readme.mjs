@@ -1,6 +1,7 @@
 // 把 README 標記區塊內的數字與文章換成 mattye.dev 的最新資料。
 // 只讀公開網站：專案清單是人工決定要公開的，刻意不在自動範圍內。
-// RSS 也包含各專案專欄的文章，只收 /writing/，新欄目要不要露出同樣由人決定。
+// RSS 也包含各專案專欄的文章。收 /writing/ 與 /projects/one-more-step/
+//（2026-12-10 由 owner 決定納入 One More Step）；其他新欄目要不要露出同樣由人決定。
 // 任何資料抓不到或解析不出來就直接失敗，不會把 README 寫壞。
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -9,6 +10,8 @@ const SITE = 'https://mattye.dev';
 // mattye.dev 對 GitHub Actions 的 IP 回 403；同一份內容從 Pages 網址讀。連結仍指向 mattye.dev。
 const SOURCE = 'https://personal-website-1m7.pages.dev';
 const POSTS = 3;
+// 寫作清單收錄的網址前綴：/writing/ 與 One More Step 專欄
+const WRITING_PATHS = [`${SITE}/writing/`, `${SITE}/projects/one-more-step/`];
 // 公開但不適合放在 GitHub 首頁的文章
 const EXCLUDE = new Set([`${SITE}/writing/In-Memory-of-Miguel-Li/`]);
 
@@ -40,7 +43,7 @@ export function parsePosts(xml, limit = POSTS) {
     .filter(
       (p) =>
         p.title &&
-        p.link.startsWith(`${SITE}/writing/`) &&
+        WRITING_PATHS.some((prefix) => p.link.startsWith(prefix)) &&
         !EXCLUDE.has(p.link) &&
         !Number.isNaN(p.date.getTime())
     )
