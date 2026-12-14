@@ -55,7 +55,7 @@ Keywords: occupational therapy · cognitive assessment · AI-assisted screening 
 ## 演講與培訓
 
 <!-- AUTO:stats -->
-2020 年至今累積 **178** 場演講、工作坊與競賽培訓，**290** 小時講台時數，觸及 **15,049** 人次；主題涵蓋學術簡報、研究溝通、EMI 教學。
+2020 年至今累積 **178** 場演講、工作坊與競賽培訓，**290** 小時講台時數，觸及 **15,068** 人次；主題涵蓋學術簡報、研究溝通、EMI 教學。
 <!-- /AUTO:stats -->
 
 | | |
@@ -73,9 +73,9 @@ Keywords: occupational therapy · cognitive assessment · AI-assisted screening 
 最新文章：
 
 <!-- AUTO:writing -->
+- [冬夜來信｜從 NFC 工作坊的 2D 名片到 3D 拜訪](https://mattye.dev/writing/winter-visit/) · 2026-12-13
 - [AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題](https://mattye.dev/projects/one-more-step/futures-thinking-yc/) · 2026-12-07
 - [讓你的 Agent 從會說到會做](https://mattye.dev/projects/one-more-step/agent-talking-to-doing/) · 2026-11-30
-- [又一個 SEO 工具。差別是每條規則都附出處](https://mattye.dev/writing/seo-rules-with-sources/) · 2026-08-19
 <!-- /AUTO:writing -->
 
 ---
