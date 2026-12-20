@@ -6,7 +6,9 @@ import { parseStats, parsePosts, postsBlock, replaceBlock } from './update-readm
 test('parseStats reads the numbers and fails when one is missing', () => {
   const md = 'Total Events\n\n168\n\n場次累計\n\nTotal Hours\n\n283\n\nAudience\n\n13,681\n';
   assert.deepEqual(parseStats(md), { events: '168', hours: '283', audience: '13,681' });
-  assert.throws(() => parseStats('Total Events\n\n168\n'), /Total Hours/);
+  const zh = '179\n\n場次累計\n\n290\n\n講台時數\n\n15,094\n\n觸及人次\n';
+  assert.deepEqual(parseStats(zh), { events: '179', hours: '290', audience: '15,094' });
+  assert.throws(() => parseStats('Total Events\n\n168\n'), /Total Hours／講台時數/);
 });
 
 const item = (title, link, date) =>

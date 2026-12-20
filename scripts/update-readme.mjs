@@ -16,12 +16,18 @@ const WRITING_PATHS = [`${SITE}/writing/`, `${SITE}/projects/one-more-step/`];
 const EXCLUDE = new Set([`${SITE}/writing/In-Memory-of-Miguel-Li/`]);
 
 export function parseStats(md) {
-  const read = (label) => {
-    const m = md.match(new RegExp(`${label}\\s+([\\d,]+)`));
-    if (!m) throw new Error(`speeches.md 找不到 ${label}`);
+  const read = (en, zh) => {
+    const m =
+      md.match(new RegExp(`${en}\\s+([\\d,]+)`)) ??
+      md.match(new RegExp(`\\*{0,2}([\\d,]+)\\*{0,2}\\s*${zh}`));
+    if (!m) throw new Error(`speeches.md 找不到 ${en}／${zh}`);
     return m[1];
   };
-  return { events: read('Total Events'), hours: read('Total Hours'), audience: read('Audience') };
+  return {
+    events: read('Total Events', '場次累計'),
+    hours: read('Total Hours', '講台時數'),
+    audience: read('Audience', '觸及人次'),
+  };
 }
 
 const unescapeXml = (s) =>
