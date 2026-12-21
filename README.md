@@ -112,11 +112,9 @@ My tools grow out of my own daily work — when research, teaching, or writing g
 
 ## Speaking & coaching
 
-<!-- AUTO:stats -->
-2020 年至今累積 **178** 場演講、工作坊與競賽培訓，**290** 小時講台時數，觸及 **15,049** 人次；主題涵蓋學術簡報、研究溝通、EMI 教學。
-<!-- /AUTO:stats -->
-
-*Since 2020: **178** talks, workshops, and competition coaching sessions, **290** hours on stage, reaching **15,049** people — on academic presentations, research communication, and EMI teaching.*
+<!-- AUTO:stats-en -->
+Since 2020: **179** talks, workshops, and competition coaching sessions, **290** hours on stage, reaching **15,115** people — on academic presentations, research communication, and EMI teaching.
+<!-- /AUTO:stats-en -->
 
 | | |
 |---|---|
@@ -132,11 +130,11 @@ I write about research, entrepreneurship, tech notes, investing, and proposal cr
 
 Latest posts:
 
-<!-- AUTO:writing -->
-- [AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題](https://mattye.dev/projects/one-more-step/futures-thinking-yc/) · 2026-12-07
-- [讓你的 Agent 從會說到會做](https://mattye.dev/projects/one-more-step/agent-talking-to-doing/) · 2026-11-30
-- [又一個 SEO 工具。差別是每條規則都附出處](https://mattye.dev/writing/seo-rules-with-sources/) · 2026-08-19
-<!-- /AUTO:writing -->
+<!-- AUTO:writing-en -->
+- [From Chat to Building: Designing My Agent Class](https://mattye.dev/en/projects/one-more-step/agent-talking-to-doing/) · 2026-12-16
+- [A Winter Visit · 3D NFC Card with Codex](https://mattye.dev/en/writing/winter-visit/) · 2026-12-13
+- [Futures Thinking & YC Startup Ideas](https://mattye.dev/en/projects/one-more-step/futures-thinking-yc/) · 2026-12-07
+<!-- /AUTO:writing-en -->
 
 ---
 
