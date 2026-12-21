@@ -1,7 +1,15 @@
 // node --test scripts/update-readme.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseStats, parsePosts, postsBlock, replaceBlock } from './update-readme.mjs';
+import {
+  parseStats,
+  parsePosts,
+  postsBlock,
+  replaceBlock,
+  statsBlockEn,
+  englishPath,
+  parseEnglishTitle,
+} from './update-readme.mjs';
 
 test('parseStats reads the numbers and fails when one is missing', () => {
   const md = 'Total Events\n\n168\n\n場次累計\n\nTotal Hours\n\n283\n\nAudience\n\n13,681\n';
@@ -37,4 +45,21 @@ test('replaceBlock only touches its own block and is stable', () => {
   assert.equal(out, 'a\n<!-- AUTO:x -->\nnew\n<!-- /AUTO:x -->\nb\n');
   assert.equal(replaceBlock(out, 'x', 'new'), out);
   assert.throws(() => replaceBlock(doc, 'y', 'new'), /y/);
+});
+
+test('English blocks: stats sentence, /en/ path, and title suffix stripping', () => {
+  assert.match(statsBlockEn({ events: '179', hours: '290', audience: '15,115' }), /\*\*179\*\* talks/);
+  assert.equal(
+    englishPath('https://mattye.dev/projects/one-more-step/agent-talking-to-doing/'),
+    '/en/projects/one-more-step/agent-talking-to-doing/'
+  );
+  assert.equal(
+    parseEnglishTitle('<title>From Chat to Building: Designing My Agent Class · Matt Ye</title>'),
+    'From Chat to Building: Designing My Agent Class'
+  );
+  assert.equal(
+    parseEnglishTitle('<title>Futures Thinking &amp; YC Startup Ideas | One More Step</title>'),
+    'Futures Thinking & YC Startup Ideas'
+  );
+  assert.throws(() => parseEnglishTitle('<html></html>'), /解析不出/);
 });

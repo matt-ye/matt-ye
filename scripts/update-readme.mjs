@@ -62,6 +62,19 @@ export function parsePosts(xml, limit = POSTS) {
 export const statsBlock = ({ events, hours, audience }) =>
   `2020 年至今累積 **${events}** 場演講、工作坊與競賽培訓，**${hours}** 小時講台時數，觸及 **${audience}** 人次；主題涵蓋學術簡報、研究溝通、EMI 教學。`;
 
+export const statsBlockEn = ({ events, hours, audience }) =>
+  `Since 2020: **${events}** talks, workshops, and competition coaching sessions, **${hours}** hours on stage, reaching **${audience}** people — on academic presentations, research communication, and EMI teaching.`;
+
+// 英文版文章頁在 /en/ 底下，<title> 是英文標題加站名後綴（· Matt Ye 或 | One More Step）。
+export const englishPath = (link) => link.replace(SITE, '/en');
+
+export function parseEnglishTitle(html) {
+  const raw = unescapeXml(html.match(/<title>([\s\S]*?)<\/title>/)?.[1]?.trim() ?? '');
+  const title = raw.replace(/\s*[·|]\s*(Matt Ye|One More Step|葉淨維 Matt Ye)$/, '').trim();
+  if (!title) throw new Error('英文版頁面解析不出標題');
+  return title;
+}
+
 export const postsBlock = (posts) =>
   posts
     .map((p) => `- [${p.title.replace(/([\[\]])/g, '\\$1')}](${p.link}) · ${p.date.toISOString().slice(0, 10)}`)
@@ -85,8 +98,17 @@ async function get(path) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const stats = parseStats(await get('/md/speeches.md'));
   const posts = parsePosts(await get('/rss.xml'));
+  const postsEn = await Promise.all(
+    posts.map(async (p) => ({
+      ...p,
+      title: parseEnglishTitle(await get(englishPath(p.link))),
+      link: `${SITE}${englishPath(p.link)}`,
+    }))
+  );
   let readme = readFileSync('README.md', 'utf8');
   readme = replaceBlock(readme, 'stats', statsBlock(stats));
   readme = replaceBlock(readme, 'writing', postsBlock(posts));
+  readme = replaceBlock(readme, 'stats-en', statsBlockEn(stats));
+  readme = replaceBlock(readme, 'writing-en', postsBlock(postsEn));
   writeFileSync('README.md', readme);
 }
