@@ -73,9 +73,9 @@ Keywords: occupational therapy · cognitive assessment · AI-assisted screening 
 最新文章：
 
 <!-- AUTO:writing -->
+- [如果看煙火可以自己選鏡位](https://mattye.dev/writing/my-midnight-spot/) · 2026-12-21
 - [從Chat走到開發：這堂Agent課為什麼這樣設計](https://mattye.dev/projects/one-more-step/agent-talking-to-doing/) · 2026-12-16
 - [冬夜來信｜從 NFC 工作坊的 2D 名片到 3D 拜訪](https://mattye.dev/writing/winter-visit/) · 2026-12-13
-- [AI 時代的前瞻設計思考：從未來錐、未來輪到 YC 創業選題](https://mattye.dev/projects/one-more-step/futures-thinking-yc/) · 2026-12-07
 <!-- /AUTO:writing -->
 
 ---
@@ -131,9 +131,9 @@ I write about research, entrepreneurship, tech notes, investing, and proposal cr
 Latest posts:
 
 <!-- AUTO:writing-en -->
+- [What if you could choose the camera angle for the fireworks?](https://mattye.dev/en/writing/my-midnight-spot/) · 2026-12-21
 - [From Chat to Building: Designing My Agent Class](https://mattye.dev/en/projects/one-more-step/agent-talking-to-doing/) · 2026-12-16
 - [A Winter Visit · 3D NFC Card with Codex](https://mattye.dev/en/writing/winter-visit/) · 2026-12-13
-- [Futures Thinking & YC Startup Ideas](https://mattye.dev/en/projects/one-more-step/futures-thinking-yc/) · 2026-12-07
 <!-- /AUTO:writing-en -->
 
 ---
